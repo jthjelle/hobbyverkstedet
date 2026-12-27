@@ -10,6 +10,6 @@ Hele siden ligger i `index.html`. Biblioteket som lager PDF-er (`vendor/`) og sk
 
 ## Som app
 
-Siden kan installeres som app fra Chrome på Android («Installer som app» på forsiden, eller Chrome-menyen). På iPhone og iPad velger du «Legg til på Hjem-skjerm» i Safari. `manifest.webmanifest` styrer navn og ikon, og `sw.js` lagrer filene for bruk uten nett. Endringer i `index.html` kommer av seg selv når enheten er på nett. Endres filer i `vendor/`, `fonts/` eller `icons/`, må `VERSION` i `sw.js` økes.
+Siden kan installeres som app fra Chrome på Android («Installer som app» på forsiden, eller Chrome-menyen). På iPhone og iPad viser den samme knappen hvordan du bruker «Legg til på Hjem-skjerm» i Safari, og filer åpnes i delingsmenyen, der de kan skrives ut eller lagres. `manifest.webmanifest` styrer navn og ikon, og `sw.js` lagrer filene for bruk uten nett. Endringer i `index.html` kommer av seg selv når enheten er på nett. Endres filer i `vendor/`, `fonts/` eller `icons/`, må `VERSION` i `sw.js` økes.
 
 Kilder og lisenser står i [KILDER.md](KILDER.md).
