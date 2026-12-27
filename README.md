@@ -1,1 +1,15 @@
-# hobbyverkstedet
+# Hobbyverkstedet
+
+En gratis hobbyportal for barn fra 5 til 12 år, uten kontoer, betaling og reklame.
+
+Bruk den her: https://jthjelle.github.io/hobbyverkstedet/
+
+Aktivitetene er perler, rutetegning, papirbretting, klipp og lim, armbånd, korssting, veving, tegneskole og spillverksted.
+
+Hele siden ligger i `index.html`. Biblioteket som lager PDF-er (`vendor/`) og skriften (`fonts/`) ligger også her, så siden virker uten nett. GitHub Pages legger ut nettsiden fra rotmappen på `main`. Fremgang, egne motiver og veggen lagres i nettleseren på hver enhet. Under «Voksne» kan de lagres i en sikkerhetskopi og hentes inn på en annen enhet.
+
+## Som app
+
+Siden kan installeres som app fra Chrome på Android («Installer som app» på forsiden, eller Chrome-menyen). På iPhone og iPad velger du «Legg til på Hjem-skjerm» i Safari. `manifest.webmanifest` styrer navn og ikon, og `sw.js` lagrer filene for bruk uten nett. Endringer i `index.html` kommer av seg selv når enheten er på nett. Endres filer i `vendor/`, `fonts/` eller `icons/`, må `VERSION` i `sw.js` økes.
+
+Kilder og lisenser står i [KILDER.md](KILDER.md).
