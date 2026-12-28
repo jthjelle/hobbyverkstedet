@@ -10,7 +10,7 @@ Profilene er ferdig bygget, men skrudd av. De vises først når de fire verdiene
 6. **Verdier:** `url` og `key` (den offentlige nøkkelen) er satt. Fyll ut `eier` og `kontakt`. Da skrus profilene på. Bruk aldri `service_role` eller en hemmelig nøkkel her.
 7. **Utlegging:** Øk `VERSION` i `sw.js`, oppdater README og flett grenen `profiler` til `main`.
 
-8. **Database for deling:** Kjør `migrations/20261228000100_deling.sql`.
+8. **Database for deling (gjort):** `migrations/20261228000100_deling.sql` er kjørt, og reglene er prøvd.
 9. **Deg som administrator:** Logg inn på siden én gang. Kjør så dette i SQL-editoren, med din egen adresse: `insert into public.admins select id from auth.users where email = '…';` Da får du knappen «Motiver å se på» under Profiler.
 
 ## Deling av egne motiver
