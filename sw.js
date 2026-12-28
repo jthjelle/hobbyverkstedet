@@ -1,7 +1,7 @@
 // Gjør at siden kan brukes uten nett.
 // index.html hentes alltid fra nettet når det går, så nye versjoner kommer av seg selv.
 // Øk VERSION når noen av filene i FILES endres.
-const VERSION = 'hobbyverkstedet-app-6';
+const VERSION = 'hobbyverkstedet-app-7';
 const FILES = [
   'vendor/jspdf/jspdf.umd.min.js',
   'fonts/fredoka.woff2',
@@ -37,6 +37,11 @@ async function extra(e, fresh) {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  // Lenker som er delt, sender videre til aktiviteten. De må ikke lagres som forsiden.
+  if (e.request.mode === 'navigate' && u.pathname.includes('/del/')) return e.respondWith(fetch(e.request).catch(() => {
+    const v = (/[?&]v=([a-z0-9-]{1,40})(?:&|$)/.exec(u.search) || [])[1] || (/\/del\/[a-z]+\/([a-z]+)\.html$/.exec(u.pathname) || [])[1];
+    return Response.redirect(self.registration.scope + (v && v !== 'index' ? '#' + v : ''));
+  }));
   if (e.request.mode === 'navigate') return e.respondWith(page(e));
   // Språkfiler hentes nye når det går. Skriftene til dem lagres første gang de brukes.
   if (/\/(sprak|fonts)\//.test(u.pathname)) return e.respondWith(extra(e, u.pathname.includes('/sprak/')));

@@ -10,7 +10,7 @@ Hele siden ligger i `index.html`. Biblioteket som lager PDF-er (`vendor/`) og sk
 
 ## Som app
 
-Siden kan installeres som app fra Chrome på Android («Installer som app» på forsiden, eller Chrome-menyen). På iPhone og iPad viser den samme knappen hvordan du bruker «Legg til på Hjem-skjerm» i Safari, og filer åpnes i delingsmenyen, der de kan skrives ut eller lagres. `manifest.webmanifest` styrer navn og ikon, og `sw.js` lagrer filene for bruk uten nett. Endringer i `index.html` kommer av seg selv når enheten er på nett. Endres filer i `vendor/`, `fonts/` eller `icons/`, må `VERSION` i `sw.js` økes.
+Siden kan installeres som app fra Chrome på Android (under «Voksne», eller i Chrome-menyen). På iPhone og iPad viser den samme knappen hvordan du bruker «Legg til på Hjem-skjerm» i Safari, og filer åpnes i delingsmenyen, der de kan skrives ut eller lagres. `manifest.webmanifest` styrer navn og ikon, og `sw.js` lagrer filene for bruk uten nett. Endringer i `index.html` kommer av seg selv når enheten er på nett. Endres filer i `vendor/`, `fonts/` eller `icons/`, må `VERSION` i `sw.js` økes.
 
 Kilder og lisenser står i [KILDER.md](KILDER.md).
 
@@ -21,3 +21,7 @@ Siden følger språket på enheten. Knappen med globus på forsiden bytter språ
 
 Nøkkelen i filene er den norske setningen, med `#` der det står et tall. Mangler en setning, vises den på norsk.
 Oversettelsene er ikke lest av personer som har språkene som morsmål. Rettelser gjøres rett i språkfilen.
+
+## Deling
+
+Deleknappen sender en lenke til `del/<språk>/<aktivitet>.html`. Disse sidene gir forhåndsvisning i sosiale medier (tekst og bilde fra `del/bilder/`) og sender videre til riktig sted i Hobbyverkstedet. Bare aktiviteter fra samlingen kan deles, ikke det barnet har laget. Det brukes ingen skript fra Facebook eller andre.
