@@ -4,7 +4,7 @@ En gratis hobbyportal for barn fra 5 til 12 år, uten kontoer, betaling og rekla
 
 Bruk den her: https://jthjelle.github.io/hobbyverkstedet/
 
-Aktivitetene er perler, rutetegning, 3D-figurer av perler, papirbretting, klipp og lim, armbånd, korssting, veving, fargelegging, tegneskole og spillverksted.
+Aktivitetene er perler, rutetegning, 3D-figurer av perler, papirbretting, klipp og lim, armbånd, korssting, veving, fargelegging, tegneskole, aktivitetsark (labyrint, sudoku, kryssord, ordjakt, prikk til prikk og finn feil) og spillverksted.
 
 Hele siden ligger i `index.html`. Biblioteket som lager PDF-er (`vendor/`) og skriften (`fonts/`) ligger også her, så siden virker uten nett. GitHub Pages legger ut nettsiden fra rotmappen på `main`. Fremgang, egne motiver og veggen lagres i nettleseren på hver enhet. Under «Voksne» kan de lagres i en sikkerhetskopi og hentes inn på en annen enhet.
 
