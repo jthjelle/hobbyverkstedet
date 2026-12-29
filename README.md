@@ -19,7 +19,7 @@ Kilder og lisenser står i [KILDER.md](KILDER.md).
 ## Språk
 
 Teksten er skrevet på bokmål i `index.html`. De andre språkene ligger i `sprak/`, én fil for hvert: nynorsk, engelsk, svensk, dansk, polsk og ukrainsk.
-Siden følger språket på enheten. Knappen med globus på forsiden bytter språk, og valget huskes.
+Siden følger språket på enheten. Står den på engelsk, men er i Norge (norsk lenger ned i språklisten, eller norsk tidssone), blir det bokmål eller nynorsk. Knappen med globus på forsiden bytter språk, og valget huskes.
 
 Nøkkelen i filene er den norske setningen, med `#` der det står et tall. Mangler en setning, vises den på norsk.
 Oversettelsene er ikke lest av personer som har språkene som morsmål. Rettelser gjøres rett i språkfilen.
