@@ -1,13 +1,13 @@
 # Slik skrus profilene på
 
-Profilene er ferdig bygget, men skrudd av. De vises først når de fire verdiene i `const SB={…}` øverst i skriptet i `index.html` er fylt ut.
+Profilene er på i grenen `profiler`, som ligger på testadressen. På `kreadabra.no` kommer de når grenen flettes til `main`.
 
 1. **Prosjekt (gjort):** `Hobbyverkstedet` (`ibtlxhtsydgfczqyjtzb`) i `eu-north-1`, Stockholm.
 2. **Database (gjort):** `migrations/20261228000000_profiler.sql` er kjørt, og tilgangsreglene er prøvd. Sikkerhetssjekken varsler om `put_save` og `delete_account`. Det er med vilje: De kjører med utvidet tilgang, men sjekker selv hvem som er innlogget.
-3. **Adresser** (Authentication → URL Configuration): Sett Site URL til `https://kreadabra.no/`, og legg den samme adressen til under Redirect URLs.
+3. **Adresser (gjort)** (Authentication → URL Configuration): Site URL er `https://kreadabra.no/`. Under Redirect URLs ligger den og testadressen `https://profiler-kreadabra.jthjelle.workers.dev/`.
 4. **E-postmaler** (Authentication → Emails): Lim inn `innlogging-epost.html` i både «Magic link or OTP» og «Confirm sign up». Førstegangsinnlogging bruker den andre malen. Emne: `Logg inn på Kreadabra`. På gratisplanen kan malene først endres når egen SMTP er koblet til (punkt 5). Fram til da virker standardlenken fra Supabase, men uten kode og på engelsk.
 5. **Avsender:** Koble til egen SMTP med det nye domenet. Uten den sender Supabase bare til medlemmer av organisasjonen. Legg inn SPF og DKIM hos domeneleverandøren. SMTP-passordet skrives rett inn i Supabase, aldri i koden.
-6. **Verdier:** `url` og `key` (den offentlige nøkkelen) er satt. Fyll ut `eier` og `kontakt`. Da skrus profilene på. Bruk aldri `service_role` eller en hemmelig nøkkel her.
+6. **Verdier:** `url` og `key` (den offentlige nøkkelen) er satt. `eier` og `kontakt` er fylt ut, så profilene er på i denne grenen. Bruk aldri `service_role` eller en hemmelig nøkkel her.
 7. **Utlegging:** Øk `VERSION` i `sw.js`, oppdater README og flett grenen `profiler` til `main`.
 
 8. **Database for deling (gjort):** `migrations/20261228000100_deling.sql` er kjørt, og reglene er prøvd.
