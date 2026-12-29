@@ -1,4 +1,6 @@
-# Hobbyverkstedet
+# Kreadabra
+
+(Het tidligere Hobbyverkstedet.)
 
 En gratis hobbyportal for barn fra 5 til 12 år, uten kontoer, betaling og reklame.
 
@@ -24,4 +26,4 @@ Oversettelsene er ikke lest av personer som har språkene som morsmål. Rettelse
 
 ## Deling
 
-Deleknappen sender en lenke til `del/<språk>/<aktivitet>.html`. Disse sidene gir forhåndsvisning i sosiale medier (tekst og bilde fra `del/bilder/`) og sender videre til riktig sted i Hobbyverkstedet. Bare aktiviteter fra samlingen kan deles, ikke det barnet har laget. Det brukes ingen skript fra Facebook eller andre.
+Deleknappen sender en lenke til `del/<språk>/<aktivitet>.html`. Disse sidene gir forhåndsvisning i sosiale medier (tekst og bilde fra `del/bilder/`) og sender videre til riktig sted i Kreadabra. Bare aktiviteter fra samlingen kan deles, ikke det barnet har laget. Det brukes ingen skript fra Facebook eller andre.
