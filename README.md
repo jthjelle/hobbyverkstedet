@@ -1,14 +1,14 @@
 # Kreadabra
 
-(Het tidligere Hobbyverkstedet.)
+(Het tidligere Hobbyverkstedet, og repoet har fortsatt det navnet.)
 
-En gratis hobbyportal for barn fra 5 til 12 år, uten kontoer, betaling og reklame.
+En gratis hobbyportal for barn fra 5 til 12 år, uten betaling og reklame. Alt kan brukes uten konto. Foreldre som vil, kan logge inn med e-post og lage en profil til hvert barn.
 
 Bruk den her: https://kreadabra.no
 
 Aktivitetene er perler, rutetegning, 3D-figurer av perler, papirbretting, klipp og lim, armbånd, korssting, veving, fargelegging, tegneskole, aktivitetsark (labyrint, sudoku, kryssord, ordjakt, prikk til prikk og finn feil) og spillverksted.
 
-Hele siden ligger i `index.html`. Biblioteket som lager PDF-er (`vendor/`) og skriften (`fonts/`) ligger også her, så siden virker uten nett. GitHub Pages legger ut nettsiden fra rotmappen på `main`. Fremgang, egne motiver og veggen lagres i nettleseren på hver enhet. Under «Voksne» kan de lagres i en sikkerhetskopi og hentes inn på en annen enhet.
+Hele siden ligger i `index.html`. Biblioteket som lager PDF-er (`vendor/`) og skriften (`fonts/`) ligger også her, så siden virker uten nett. Cloudflare legger ut `main` på kreadabra.no (se `wrangler.jsonc` og `.assetsignore`), og hver annen gren får sin egen testadresse. GitHub Pages legger fortsatt ut den gamle adressen, som bare sender folk videre og tar med det de har lagret. Fremgang, egne motiver og veggen lagres i nettleseren på hver enhet. Under «Voksne» kan de lagres i en sikkerhetskopi og hentes inn på en annen enhet.
 
 ## Som app
 
@@ -26,4 +26,8 @@ Oversettelsene er ikke lest av personer som har språkene som morsmål. Rettelse
 
 ## Deling
 
-Deleknappen sender en lenke til `del/<språk>/<aktivitet>.html`. Disse sidene gir forhåndsvisning i sosiale medier (tekst og bilde fra `del/bilder/`) og sender videre til riktig sted i Kreadabra. Bare aktiviteter fra samlingen kan deles, ikke det barnet har laget. Det brukes ingen skript fra Facebook eller andre.
+Deleknappen sender en lenke til `del/<språk>/<aktivitet>.html`. Disse sidene gir forhåndsvisning i sosiale medier (tekst og bilde fra `del/bilder/`) og sender videre til riktig sted i Kreadabra. Det barnet har laget selv, deles bare inne på Kreadabra, og bare når en forelder har godkjent det. Det brukes ingen skript fra Facebook eller andre.
+
+## Profiler
+
+Innlogging, profiler og delte motiver ligger i Supabase. Oppsettet står i [supabase/OPPSETT.md](supabase/OPPSETT.md). Uten `eier` og `kontakt` i `const SB={…}` er alt dette skrudd av.
