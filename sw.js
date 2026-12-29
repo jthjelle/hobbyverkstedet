@@ -1,7 +1,7 @@
 // Gjør at siden kan brukes uten nett.
 // index.html hentes alltid fra nettet når det går, så nye versjoner kommer av seg selv.
 // Øk VERSION når noen av filene i FILES endres.
-const VERSION = 'hobbyverkstedet-app-8';
+const VERSION = 'hobbyverkstedet-app-9';
 const FILES = [
   'vendor/jspdf/jspdf.umd.min.js',
   'fonts/fredoka.woff2',
