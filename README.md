@@ -24,6 +24,10 @@ Siden følger språket på enheten. Står den på engelsk, men er i Norge (norsk
 Nøkkelen i filene er den norske setningen, med `#` der det står et tall. Mangler en setning, vises den på norsk.
 Oversettelsene er ikke lest av personer som har språkene som morsmål. Rettelser gjøres rett i språkfilen.
 
+## Aktivitetsheftet
+
+«Mitt hefte» samler sider fra alle aktivitetene i én PDF med forside, innholdsliste, liste over det man trenger, og fasit bakerst. Knappen «Legg i heftet» ligger på hver aktivitet. Alle PDF-ene lages av de samme funksjonene som ellers, men tegner da i et felles dokument (`hfsub` i `index.html`). Heftet har plass til 40 ting.
+
 ## Deling
 
 Deleknappen sender en lenke til `del/<språk>/<aktivitet>.html`. Disse sidene gir forhåndsvisning i sosiale medier (tekst og bilde fra `del/bilder/`) og sender videre til riktig sted i Kreadabra. Det barnet har laget selv, deles bare inne på Kreadabra, og bare når en forelder har godkjent det. Det brukes ingen skript fra Facebook eller andre.
