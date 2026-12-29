@@ -5,10 +5,53 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Kreadabra"><meta property="og:locale" content="nb_NO"><meta property="og:title" content="Kreadabra"><meta property="og:description" content="Gratis hobbyaktiviteter for barn fra 5 til 12 år."><meta property="og:url" content="https://jthjelle.github.io/hobbyverkstedet/">
-<meta property="og:image" content="https://jthjelle.github.io/hobbyverkstedet/del/bilder/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kreadabra"><meta property="og:locale" content="nb_NO"><meta property="og:title" content="Kreadabra"><meta property="og:description" content="Gratis hobbyaktiviteter for barn fra 5 til 12 år."><meta property="og:url" content="https://kreadabra.no/">
+<meta property="og:image" content="https://kreadabra.no/del/bilder/index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffcf2e" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#2a1848" media="(prefers-color-scheme:dark)">
+<script>
+/* Flytting fra jthjelle.github.io til kreadabra.no. Det barna har lagret, følger med i adressen etter #, som aldri sendes til noen server. */
+(()=>{const NY='https://kreadabra.no',GML='https://jthjelle.github.io',KEYS=['hobbyverk1','perleverk1','hobbysprak'],h=location.hostname,get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+if(h=='www.kreadabra.no')return location.replace(NY+location.pathname+location.search+location.hash);
+const b64=b=>{let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
+through=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer()),
+pack=async o=>{const b=new TextEncoder().encode(JSON.stringify(o));return window.CompressionStream?'z'+b64(await through(b,new CompressionStream('gzip'))):'r'+b64(b)},
+unpack=async s=>{let b=un64(s.slice(1));if(s[0]=='z')b=await through(b,new DecompressionStream('gzip'));return JSON.parse(new TextDecoder().decode(b))};
+const L={nb:['Kreadabra har flyttet','Den nye adressen er kreadabra.no. Alt du har laget her, blir med.','Bli med til kreadabra.no','Har dere siden som app på hjem-skjermen? Legg den inn på nytt fra den nye adressen.','Flytter det du har laget …','Det gikk ikke å flytte alt. Be en voksen om hjelp. Det du har laget, ligger fortsatt på den gamle siden.'],
+nn:['Kreadabra har flytta','Den nye adressa er kreadabra.no. Alt du har laga her, blir med.','Bli med til kreadabra.no','Har de sida som app på heimeskjermen? Legg ho inn på nytt frå den nye adressa.','Flyttar det du har laga …','Det gjekk ikkje å flytte alt. Be ein vaksen om hjelp. Det du har laga, ligg framleis på den gamle sida.'],
+en:['Kreadabra has moved','The new address is kreadabra.no. Everything you made here comes with you.','Go to kreadabra.no','Is the page an app on your home screen? Add it again from the new address.','Moving what you made …','Not everything could be moved. Ask a grown-up for help. What you made is still on the old page.'],
+sv:['Kreadabra har flyttat','Den nya adressen är kreadabra.no. Allt du har gjort här följer med.','Följ med till kreadabra.no','Har ni sidan som app på hemskärmen? Lägg till den igen från den nya adressen.','Flyttar det du har gjort …','Det gick inte att flytta allt. Be en vuxen om hjälp. Det du har gjort finns kvar på den gamla sidan.'],
+da:['Kreadabra er flyttet','Den nye adresse er kreadabra.no. Alt, du har lavet her, kommer med.','Kom med til kreadabra.no','Har I siden som app på hjemmeskærmen? Tilføj den igen fra den nye adresse.','Flytter det, du har lavet …','Ikke alt kunne flyttes. Bed en voksen om hjælp. Det, du har lavet, ligger stadig på den gamle side.'],
+pl:['Kreadabra ma nowy adres','Nowy adres to kreadabra.no. Wszystko, co tu masz, przeniesie się razem z Tobą.','Przejdź na kreadabra.no','Masz tę stronę jako aplikację na ekranie głównym? Dodaj ją ponownie z nowego adresu.','Przenoszę Twoje prace …','Nie udało się przenieść wszystkiego. Poproś o pomoc kogoś dorosłego. Twoje prace nadal są na starej stronie.'],
+uk:['Kreadabra переїхала','Нова адреса: kreadabra.no. Усе, що ти тут зробив або зробила, переїде разом із тобою.','Перейти на kreadabra.no','Маєте цю сторінку як застосунок на головному екрані? Додайте її ще раз із нової адреси.','Переносимо твої роботи …','Не вдалося перенести все. Попроси дорослого допомогти. Твої роботи досі є на старій сторінці.']};
+const lang=()=>{const l=[get('hobbysprak'),...(navigator.languages||[])].map(x=>(x||'').slice(0,2).replace('no','nb')).find(x=>L[x]);return L[l||'nb']};
+const card=(t,p,btn,f,s='')=>{const go=()=>{document.getElementById('flt')?.remove();const d=document.createElement('div');d.id='flt';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',t);d.style.cssText='position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:var(--bg,#ffcf2e);color:var(--ink,#2a1848);overflow:auto';
+ d.innerHTML=`<div style="max-width:30rem;text-align:center"><h1 style="margin:0 0 10px"></h1><p style="font-size:1.15em;margin:0 0 20px"></p>${btn?'<button class="go" style="font-size:1.15em"></button>':''}<p style="margin:20px 0 0;opacity:.85"></p></div>`;const[a,b]=d.querySelectorAll('p');d.querySelector('h1').textContent=t;a.textContent=p;b.textContent=s;const B=d.querySelector('button');if(B){B.textContent=btn;B.onclick=()=>f(B)}document.body.append(d);B?.focus()};document.body?go():addEventListener('DOMContentLoaded',go)};
+
+/* den nye siden: tar imot */
+if(h=='kreadabra.no'){const obj=x=>x&&typeof x=='object'&&!Array.isArray(x),
+ join=(a,b)=>{/* a er det som alt ligger her, b kommer utenfra */const r={...b,...a};for(const k in b){const x=a[k],y=b[k];if(Array.isArray(x)&&Array.isArray(y)){const key=k=='own'?z=>z?.id:JSON.stringify,s=new Set(x.map(key));r[k]=[...y.filter(z=>!s.has(key(z))),...x]}else if(obj(x)&&obj(y))r[k]={...y,...x}}return r},
+ put=o=>{const inn=JSON.parse(o.hobbyverk1||o.perleverk1||'null'),har=JSON.parse(get('hobbyverk1')||'null');if(obj(inn))localStorage.setItem('hobbyverk1',JSON.stringify(obj(har)?join(har,inn):inn));if(o.hobbysprak&&!get('hobbysprak')&&/^[a-z]{2}$/.test(o.hobbysprak))localStorage.setItem('hobbysprak',o.hobbysprak)},
+ ok=t=>/^[a-z0-9-]{0,60}$/.test(t||'')?t||'':'',end=t=>{history.replaceState(null,'','/'+(ok(t)?'#'+ok(t):''));location.reload()},no=()=>{const t=lang();history.replaceState(null,'','/');card(t[0],t[5],'OK',()=>location.assign(GML+'/hobbyverkstedet/#flyttigjen'))};
+ const m=/^#flytt=([zr][\w-]+)(?:&til=([a-z0-9-]*))?$/.exec(location.hash);
+ if(m){const t=lang();history.replaceState(null,'','/');card(t[4],'');Promise.race([unpack(m[1]),new Promise((_,f)=>setTimeout(f,8e3))]).then(o=>{put(o);end(m[2])}).catch(no)}
+ else if(location.hash=='#flyttvent'&&window.opener){const t=lang();card(t[4],'');const w=setTimeout(no,15e3);addEventListener('message',e=>{if(e.origin!=GML||!e.data?.flytt)return;clearTimeout(w);try{put(e.data.flytt);e.source.postMessage({flyttet:1},GML);end(e.data.til)}catch{no()}});window.opener.postMessage({flyttklar:1},GML)}
+ return}
+
+/* den gamle siden: viser vei, men bare når den nye svarer */
+if(location.origin!=GML||!location.pathname.startsWith('/hobbyverkstedet/'))return;
+fetch(NY+'/manifest.webmanifest',{cache:'no-store'}).then(r=>r.json()).then(async j=>{if(j.name!='Kreadabra')return;
+ if(location.hash=='#flyttigjen'){try{localStorage.removeItem('hobbyflyttet')}catch{}history.replaceState(null,'',location.pathname)}
+ const til=()=>/^#[a-z0-9-]{1,60}$/.test(location.hash)?location.hash.slice(1):'',o={};for(const k of KEYS){const v=get(k);if(v)o[k]=v}
+ const M=(()=>{try{return JSON.parse(o.hobbyverk1||o.perleverk1||'null')}catch{return null}})(),noe=M&&(['done','wall','own','fav','ba'].some(k=>M[k]?.length)||Object.keys(M.step||{}).length||M.name);
+ if(!noe||get('hobbyflyttet'))return location.replace(NY+'/'+(til()?'#'+til():''));
+ const t=lang();card(t[0],t[1],t[2],async b=>{b.disabled=true;/* siste versjon av det som er lagret */for(const k of KEYS){const v=get(k);if(v)o[k]=v}
+  const merk=()=>{try{localStorage.setItem('hobbyflyttet','1')}catch{}};
+  if(window.CompressionStream||JSON.stringify(o).length<6e5){const p=await pack(o);if(p.length<9e5){merk();setTimeout(()=>b.disabled=false,6e3);return location.assign(NY+'/#flytt='+p+'&til='+til())}}
+  /* for mye til en adresse: den nye siden åpnes i en egen fane og henter det derfra */
+  addEventListener('message',e=>{if(e.origin!=NY)return;if(e.data?.flyttklar)e.source.postMessage({flytt:o,til:til()},NY);if(e.data?.flyttet)merk()});if(!window.open(NY+'/#flyttvent'))b.disabled=false},t[3])}).catch(()=>{});
+})();
+</script>
 <style>
 @font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ffcf2e,#2a1848);--ink:light-dark(#2a1848,#fff6dc);--card:light-dark(#fffdf6,#3d2765);--red:#d9232e;--btn:light-dark(#2a1848,#ffcf2e);--bi:light-dark(#fff,#2a1848)}
