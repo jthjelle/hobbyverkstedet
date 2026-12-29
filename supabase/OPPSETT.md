@@ -6,7 +6,7 @@ Profilene er på, både på `kreadabra.no` og på testadressen.
 2. **Database (gjort):** `migrations/20261228000000_profiler.sql` er kjørt, og tilgangsreglene er prøvd. Sikkerhetssjekken varsler om `put_save` og `delete_account`. Det er med vilje: De kjører med utvidet tilgang, men sjekker selv hvem som er innlogget.
 3. **Adresser (gjort)** (Authentication → URL Configuration): Site URL er `https://kreadabra.no/`. Under Redirect URLs ligger den og testadressen `https://profiler-kreadabra.jthjelle.workers.dev/`.
 4. **E-postmaler (gjort)** (Authentication → Emails): `innlogging-epost.html` er lagt inn i både «Magic link or OTP» og «Confirm sign up», med emnet `Logg inn på Kreadabra`.
-5. **Avsender (gjort):** Resend sender fra `hei@kreadabra.no`. DNS-oppføringene ligger hos Cloudflare. Nøkkelen `kreadabra-supabase` i Resend kan bare sende fra dette domenet, og er lagret i Supabase, aldri i koden.
+5. **Avsender (gjort):** Resend sender fra `hei@kreadabra.no`. DNS-oppføringene ligger hos Cloudflare. Nøkkelen `kreadabra-supabase` i Resend kan bare sende fra dette domenet, og er lagret i Supabase, aldri i koden. E-post til `hei@kreadabra.no` videresendes med Email Routing hos Cloudflare.
 6. **Verdier:** `url` og `key` (den offentlige nøkkelen) er satt. `eier` og `kontakt` er fylt ut, så profilene er på i denne grenen. Bruk aldri `service_role` eller en hemmelig nøkkel her.
 7. **Utlegging:** Endringer på `main` legges ut av seg selv. Øk `VERSION` i `sw.js`.
 

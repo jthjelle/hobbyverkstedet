@@ -401,7 +401,7 @@ const now=new Date,md=(now.getMonth()+1)*100+now.getDate(),sea=md>=1115||md<=106
 const LV=['','Lett','Middels','Vanskelig'],dots=n=>`<span class="d" role="img" aria-label="${LV[n]}">${[1,2,3].map(i=>`<i class="${i<=n?'':'o'}"></i>`).join('')}</span>`;
 const app=document.getElementById('app'),$=i=>document.getElementById(i),back=$('back');
 /* ---------- profiles: off until these are filled in ---------- */
-const SB={url:'https://ibtlxhtsydgfczqyjtzb.supabase.co',key:'sb_publishable_eFWZ-yknnSQJ-sJhCovkdw_2cd6JH3Q',eier:'Jon Hjelle',kontakt:'post@funkybusiness.no'},PON=!!(SB.url&&SB.key&&SB.eier&&SB.kontakt)&&!window.claude;
+const SB={url:'https://ibtlxhtsydgfczqyjtzb.supabase.co',key:'sb_publishable_eFWZ-yknnSQJ-sJhCovkdw_2cd6JH3Q',eier:'Jon Hjelle',kontakt:'hei@kreadabra.no'},PON=!!(SB.url&&SB.key&&SB.eier&&SB.kontakt)&&!window.claude;
 let prof={in:0,cur:'',kids:[],rev:{},dirty:{}};if(PON)try{const p=JSON.parse(localStorage.getItem('hobbyprof'));if(p&&Array.isArray(p.kids))prof={...prof,...p}}catch{}
 const skey=(i=prof.cur)=>i?'hobbyverk1-'+i:'hobbyverk1';
 function shby(id){if(!PON||!/^s[0-9a-f]{16}$/.test(id))return;const c=shby.c??={};if(c[id])return c[id];const o=mem.got?.find(x=>x.id==id);return o&&(c[id]=stat({id:o.id,n:o.n,w:o.w,h:o.h,g:dec(o.g),sh:1,by:o.k,fig:o.f}))}
