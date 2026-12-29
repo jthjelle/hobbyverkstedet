@@ -5,6 +5,6 @@
 .wrangler
 node_modules
 wrangler.jsonc
-README.md
-KILDER.md
-supabase
+/README.md
+/KILDER.md
+/supabase
