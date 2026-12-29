@@ -1,0 +1,4 @@
+/manifest.webmanifest
+  Access-Control-Allow-Origin: *
+/sw.js
+  Cache-Control: no-cache

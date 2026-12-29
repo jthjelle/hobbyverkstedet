@@ -4,7 +4,7 @@
 
 En gratis hobbyportal for barn fra 5 til 12 år, uten kontoer, betaling og reklame.
 
-Bruk den her: https://jthjelle.github.io/hobbyverkstedet/
+Bruk den her: https://kreadabra.no
 
 Aktivitetene er perler, rutetegning, 3D-figurer av perler, papirbretting, klipp og lim, armbånd, korssting, veving, fargelegging, tegneskole, aktivitetsark (labyrint, sudoku, kryssord, ordjakt, prikk til prikk og finn feil) og spillverksted.
 
