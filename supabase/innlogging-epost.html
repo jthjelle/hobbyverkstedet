@@ -1,5 +1,29 @@
-<h2>Logg inn på Kreadabra</h2>
-<p>Trykk på lenken for å logge inn:</p>
-<p><a href="{{ .RedirectTo }}#logginn-{{ .TokenHash }}">Logg inn</a></p>
-<p>Bruker du appen på telefonen eller nettbrettet, skriver du denne koden der i stedet: <strong>{{ .Token }}</strong></p>
-<p>Lenken og koden virker bare én gang. Har du ikke bedt om å logge inn, kan du se bort fra denne e-posten.</p>
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Logg inn på Kreadabra</title>
+</head>
+<body style="margin:0;padding:0;background-color:#ffcf2e">
+<div style="display:none;max-height:0;overflow:hidden">Trykk på knappen for å logge inn, eller bruk koden i appen.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffcf2e" style="background-color:#ffcf2e">
+<tr><td align="center" style="padding:24px 12px 32px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px">
+<tr><td align="center" style="padding:0 0 20px"><a href="https://kreadabra.no/" style="color:#2a1848;font:bold 30px Arial,Helvetica,sans-serif;text-decoration:none"><img src="https://kreadabra.no/epost/topp.png" width="520" alt="Kreadabra" style="display:block;width:100%;max-width:520px;height:auto;border:0"></a></td></tr>
+<tr><td bgcolor="#fffdf6" style="background-color:#fffdf6;border-radius:28px;padding:32px 28px;font-family:Arial,Helvetica,sans-serif;color:#2a1848;font-size:17px;line-height:1.5">
+<h1 style="margin:0 0 10px;font-size:26px;line-height:1.2;color:#2a1848">Logg inn på Kreadabra</h1>
+<p style="margin:0 0 22px">Trykk på knappen, så finner barna igjen det de har laget.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#d9232e" style="background-color:#d9232e;border-radius:32px"><a href="{{ .RedirectTo }}#logginn-{{ .TokenHash }}" style="display:inline-block;padding:16px 34px;font:bold 19px Arial,Helvetica,sans-serif;color:#ffffff;text-decoration:none;border-radius:32px">Logg inn</a></td></tr></table>
+<p style="margin:28px 0 8px">Bruker du appen på telefonen eller nettbrettet? Skriv denne koden der i stedet:</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#fff0b8" style="background-color:#fff0b8;border-radius:16px;padding:12px 22px;font:bold 28px 'Courier New',Courier,monospace;letter-spacing:4px;color:#2a1848">{{ .Token }}</td></tr></table>
+<p style="margin:26px 0 0;font-size:15px;color:#5b4d73">Knappen og koden virker bare én gang. Har du ikke bedt om å logge inn, kan du se bort fra denne e-posten.</p>
+</td></tr>
+<tr><td align="center" style="padding:20px 16px 0;font:14px/1.5 Arial,Helvetica,sans-serif;color:#2a1848"><a href="https://kreadabra.no/" style="color:#2a1848;font-weight:bold">kreadabra.no</a><br>Gratis hobbyaktiviteter for barn. Spørsmål? Svar på denne e-posten.</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
